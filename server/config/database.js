@@ -6,7 +6,7 @@ dotenv.config();
 
 const { Pool } = pkg;
 
-// Creamos un conjunto reutilizable de conexiones a PostgreSQL.
+// Creación  de un conjunto reutilizable de conexiones a PostgreSQL.
 const pool = new Pool({
   host: process.env.DB_HOST,                 // Servidor donde está PostgreSQL.
   user: process.env.DB_USER,                 // Usuario de la base de datos.
@@ -16,5 +16,5 @@ const pool = new Pool({
   max: 10,                                   // Máximo de conexiones simultáneas.
 });
 
-// Exportamos el pool para compartirlo con los controladores.
+// Exportar el pool para compartirlo con los controladores.
 export default pool;

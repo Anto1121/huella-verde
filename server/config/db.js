@@ -2,5 +2,4 @@
 // La configuración principal se mantiene en database.js para evitar duplicaciones.
 import pool from "./database.js";
 
-// Exportamos el mismo pool de conexiones.
 export default pool;

@@ -1,120 +1,72 @@
-// useEffect ejecuta una tarea cuando se monta el componente o cambian filtros.
-// useState permite guardar información que cambia durante el uso de la página.
 import { useEffect, useState } from "react";
-// Importamos los estilos específicos de la página.
 import "./App.css";
 
-// Dirección base del backend Express.
 const API_URL = "http://localhost:3000/api";
+const FORM_INICIAL = { nombre: "", correo: "", comentario: "" };
 
-// Componente principal de la plataforma Huella Verde.
 function App() {
-  // Lista de actividades sostenibles obtenidas desde la API.
   const [actividades, setActividades] = useState([]);
-  // Estado que indica si los datos todavía se están cargando.
   const [cargando, setCargando] = useState(true);
-  // Mensaje que se muestra cuando ocurre un problema al consultar la API.
   const [error, setError] = useState("");
-  // Texto que escribe el usuario para buscar actividades.
   const [busqueda, setBusqueda] = useState("");
-  // Filtro seleccionado para el tipo de actividad.
   const [tipo, setTipo] = useState("");
-  // Filtro seleccionado para la dificultad.
   const [dificultad, setDificultad] = useState("");
 
-  // Datos que escribe la persona en el formulario de contacto.
-  const [nombre, setNombre] = useState("");
-  const [correo, setCorreo] = useState("");
-  const [comentario, setComentario] = useState("");
-  // Estado para bloquear el botón mientras se envía el formulario.
+  const [form, setForm] = useState(FORM_INICIAL);
   const [enviando, setEnviando] = useState(false);
-  // Respuesta que entrega el servidor después de enviar el formulario.
   const [respuesta, setRespuesta] = useState("");
 
-  // Consultamos las actividades cada vez que cambia alguno de los filtros.
   useEffect(() => {
-    // Función asíncrona para realizar la petición HTTP.
-    const cargarActividades = async () => {
+    (async () => {
       try {
-        // Activamos la pantalla de carga y limpiamos errores anteriores.
         setCargando(true);
         setError("");
-
-        // URLSearchParams convierte los filtros en parámetros de una URL.
-        const parametros = new URLSearchParams();
-        if (busqueda) parametros.append("buscar", busqueda);
-        if (tipo) parametros.append("tipo", tipo);
-        if (dificultad) parametros.append("dificultad", dificultad);
-
-        // fetch envía una petición GET al backend.
-        const response = await fetch(`${API_URL}/actividades?${parametros.toString()}`);
-
-        // Si el servidor responde con un estado no exitoso, mostramos un error.
-        if (!response.ok) throw new Error("No se pudieron cargar las actividades.");
-
-        // Transformamos el JSON recibido en un arreglo de JavaScript.
-        const datos = await response.json();
-        // Guardamos los resultados para que React actualice las tarjetas.
-        setActividades(datos);
+        const params = new URLSearchParams({
+          ...(busqueda && { buscar: busqueda }),
+          ...(tipo && { tipo }),
+          ...(dificultad && { dificultad }),
+        });
+        const res = await fetch(`${API_URL}/actividades?${params}`);
+        if (!res.ok) throw new Error("No se pudieron cargar las actividades.");
+        setActividades(await res.json());
       } catch (err) {
-        // Dejamos información técnica en consola para facilitar la depuración.
         console.error("Error al cargar actividades:", err);
-        // Mensaje sencillo para la persona que visita la página.
         setError("No fue posible conectar con el servidor. Revisa que la API esté iniciada.");
       } finally {
-        // Ocultamos la pantalla de carga tanto si hubo éxito como si hubo error.
         setCargando(false);
       }
-    };
-
-    // Ejecutamos la consulta.
-    cargarActividades();
+    })();
   }, [busqueda, tipo, dificultad]);
 
-  // Función que procesa el envío del formulario de contacto.
-  const enviarComentario = async (evento) => {
-    // Evitamos que el navegador recargue la página al enviar el formulario.
-    evento.preventDefault();
+  const actualizarCampo = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
 
+  const enviarComentario = async (e) => {
+    e.preventDefault();
     try {
-      // Indicamos que el envío está en curso y borramos mensajes anteriores.
       setEnviando(true);
       setRespuesta("");
-
-      // Enviamos los datos al endpoint mediante el método POST.
-      const response = await fetch(`${API_URL}/mensajes`, {
+      const res = await fetch(`${API_URL}/mensajes`, {
         method: "POST",
-        // Indicamos que el cuerpo de la petición contiene JSON.
         headers: { "Content-Type": "application/json" },
-        // Convertimos los datos del formulario a texto JSON.
-        body: JSON.stringify({ nombre, correo, comentario }),
+        body: JSON.stringify(form),
       });
-
-      // Leemos la respuesta JSON que devuelve Express.
-      const datos = await response.json();
-      // Si el backend informa un error, lo mostramos en el bloque catch.
-      if (!response.ok) throw new Error(datos.mensaje || "No se pudo enviar el mensaje.");
-
-      // Mostramos la confirmación recibida desde el servidor.
+      const datos = await res.json();
+      if (!res.ok) throw new Error(datos.mensaje || "No se pudo enviar el mensaje.");
       setRespuesta(datos.mensaje);
-      // Vaciamos los campos después de un envío correcto.
-      setNombre("");
-      setCorreo("");
-      setComentario("");
+      setForm(FORM_INICIAL);
     } catch (err) {
-      // Registramos el problema y mostramos una explicación en pantalla.
       console.error("Error al enviar el mensaje:", err);
       setRespuesta(err.message);
     } finally {
-      // Reactiva el botón cuando termina la petición.
       setEnviando(false);
     }
   };
 
-  // JSX: estructura visual que React transforma en elementos HTML.
   return (
     <>
-      {/* Barra superior con el nombre del sitio y enlaces internos. */}
       <header className="header">
         <div className="container nav-wrap">
           <a className="brand" href="#inicio"><span className="brand-mark">H</span> Huella<span>Verde</span></a>
@@ -150,7 +102,6 @@ function App() {
           </div>
         </section>
 
-        {/* Sección que consulta y muestra las actividades almacenadas en MySQL. */}
         <section className="section" id="acciones">
           <div className="container">
             <div className="section-heading">
@@ -159,7 +110,6 @@ function App() {
               <p>Filtra las propuestas y elige una que puedas comenzar hoy.</p>
             </div>
 
-            {/* Controles conectados a estados para filtrar los resultados. */}
             <div className="filters">
               <input aria-label="Buscar acción" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Buscar una acción..." />
               <select aria-label="Filtrar por tipo" value={tipo} onChange={(e) => setTipo(e.target.value)}>
@@ -177,27 +127,24 @@ function App() {
               </select>
             </div>
 
-            {/* Mensajes condicionales para los distintos estados de la consulta. */}
             {cargando && <p className="status">Cargando acciones...</p>}
             {error && <p className="status error">{error}</p>}
             {!cargando && !error && actividades.length === 0 && <p className="status">No hay acciones que coincidan con tu búsqueda.</p>}
 
-            {/* map crea una tarjeta por cada registro recibido desde la API. */}
             <div className="activity-grid">
-              {actividades.map((actividad) => (
-                <article className="activity-card" key={actividad.id}>
-                  <div className="card-meta"><span>{actividad.tipo}</span><small>{actividad.dificultad}</small></div>
-                  <div className="card-symbol">{actividad.icono || "🌿"}</div>
-                  <h3>{actividad.titulo}</h3>
-                  <p>{actividad.descripcion}</p>
-                  <div className="card-duration">⏱ {actividad.duracion || "A tu ritmo"}</div>
+              {actividades.map((a) => (
+                <article className="activity-card" key={a.id}>
+                  <div className="card-meta"><span>{a.tipo}</span><small>{a.dificultad}</small></div>
+                  <div className="card-symbol">{a.icono || "🌿"}</div>
+                  <h3>{a.titulo}</h3>
+                  <p>{a.descripcion}</p>
+                  <div className="card-duration">⏱ {a.duracion || "A tu ritmo"}</div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Consejos estáticos para complementar los registros de la base de datos. */}
         <section className="section tips-section" id="consejos">
           <div className="container">
             <div className="section-heading">
@@ -212,7 +159,6 @@ function App() {
           </div>
         </section>
 
-        {/* Formulario que envía comentarios al backend. */}
         <section className="section contact-section" id="contacto">
           <div className="container contact-layout">
             <div>
@@ -223,11 +169,11 @@ function App() {
             </div>
             <form className="contact-form" onSubmit={enviarComentario}>
               <label htmlFor="nombre">Nombre</label>
-              <input id="nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Tu nombre" required />
+              <input id="nombre" name="nombre" value={form.nombre} onChange={actualizarCampo} placeholder="Tu nombre" required />
               <label htmlFor="correo">Correo electrónico</label>
-              <input id="correo" type="email" value={correo} onChange={(e) => setCorreo(e.target.value)} placeholder="nombre@correo.cl" required />
+              <input id="correo" name="correo" type="email" value={form.correo} onChange={actualizarCampo} placeholder="nombre@correo.cl" required />
               <label htmlFor="comentario">Tu idea o comentario</label>
-              <textarea id="comentario" rows="4" value={comentario} onChange={(e) => setComentario(e.target.value)} placeholder="Escribe aquí tu mensaje..." required />
+              <textarea id="comentario" name="comentario" rows="4" value={form.comentario} onChange={actualizarCampo} placeholder="Escribe aquí tu mensaje..." required />
               <button className="button" type="submit" disabled={enviando}>{enviando ? "Enviando..." : "Enviar mensaje"}</button>
               {respuesta && <p className="form-response" role="status">{respuesta}</p>}
             </form>
@@ -235,7 +181,6 @@ function App() {
         </section>
       </main>
 
-      {/* Pie de página con enlaces y descripción del proyecto. */}
       <footer className="footer">
         <div className="container footer-inner">
           <a className="brand" href="#inicio"><span className="brand-mark">H</span> Huella<span>Verde</span></a>
@@ -247,5 +192,4 @@ function App() {
   );
 }
 
-// Exportamos el componente para que main.jsx pueda utilizarlo.
 export default App;

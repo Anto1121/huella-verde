@@ -1,4 +1,4 @@
-// Conexión compartida con la base de datos.
+//base de datos.
 import pool from "../config/database.js";
 
 // POST: valida y almacena una sugerencia enviada desde el formulario.

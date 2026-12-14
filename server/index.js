@@ -1,12 +1,8 @@
-// Express permite crear el servidor y definir endpoints HTTP.
+
 import express from "express";
-// CORS permite que el frontend de Vite consulte este backend.
 import cors from "cors";
-// dotenv lee las variables de configuración privadas.
 import dotenv from "dotenv";
-// Pool que permite comprobar la conexión a PostgreSQL.
 import pool from "./config/database.js";
-// Importamos los routers para separar las rutas por funcionalidad.
 import actividadesRoutes from "./routes/actividadesRoutes.js";
 import mensajesRoutes from "./routes/mensajesRoutes.js";
 
@@ -18,7 +14,7 @@ const app = express();
 // Utilizamos el puerto indicado o 3000 como valor predeterminado.
 const PORT = process.env.PORT || 3000;
 
-// Habilitamos solicitudes desde el frontend.
+// Habilita las solicitudes desde el front.
 app.use(cors());
 // Convertimos automáticamente los cuerpos JSON en objetos JavaScript.
 app.use(express.json());

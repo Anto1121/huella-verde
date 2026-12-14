@@ -1,4 +1,3 @@
-// Importamos el pool que ejecuta las consultas a PostgreSQL.
 import pool from "../config/database.js";
 
 // GET: devuelve actividades y permite aplicar filtros opcionales.
@@ -7,12 +6,12 @@ export const obtenerActividades = async (req, res) => {
     // req.query contiene los parámetros que vienen en la dirección URL.
     const { buscar, tipo, dificultad } = req.query;
 
-    // La condición inicial facilita concatenar filtros solo cuando se necesitan.
+    // La condición inicial facilita el uso de filtros solo cuando se necesitan.
     let sql = "SELECT * FROM actividades WHERE 1 = 1";
     // Aquí guardamos los valores que reemplazarán los marcadores $1, $2... de la consulta.
     const parametros = [];
 
-    // Busca el texto en el título o en la descripción (ILIKE ignora mayúsculas/minúsculas en PostgreSQL).
+    // Busca el texto en el título o en la descripción.
     if (buscar) {
       parametros.push(`%${buscar}%`);
       const idxBuscar = parametros.length;
