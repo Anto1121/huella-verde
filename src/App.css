@@ -1,0 +1,100 @@
+/* Variables visuales para mantener una paleta coherente. */
+:root { --green:#276749; --dark:#183b2b; --mint:#e7f1e8; --cream:#f5f4e9; --text:#52645a; }
+/* Contenedor centrado que limita el ancho de lectura. */
+.container { width:min(1120px, calc(100% - 40px)); margin:0 auto; }
+/* Barra superior fija al flujo normal de la página. */
+.header { background:#fff; border-bottom:1px solid #e9eee8; }
+.nav-wrap { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.brand { display:flex; align-items:center; gap:7px; font-size:20px; font-weight:800; color:var(--dark); }
+.brand > span:last-child { color:var(--green); margin-left:-7px; }
+.brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px 11px 11px 3px; background:var(--green); color:white; }
+nav { display:flex; gap:28px; color:#53665a; font-size:14px; }
+nav a:hover, .text-link:hover { color:var(--green); }
+/* Botones principales reutilizados en varias secciones. */
+.button { display:inline-flex; justify-content:center; align-items:center; border:0; border-radius:8px; padding:14px 20px; background:var(--green); color:white; font-weight:700; cursor:pointer; transition:transform .2s, background .2s; }
+.button:hover { background:#1c5238; transform:translateY(-2px); }
+.button:disabled { opacity:.65; cursor:wait; transform:none; }
+.button-small { padding:11px 16px; font-size:13px; }
+/* Portada con fondo claro y distribución en dos columnas. */
+.hero { overflow:hidden; background:linear-gradient(115deg,#f0f5eb,#e5f0e5); }
+.hero-layout { min-height:500px; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:50px; padding-top:45px; padding-bottom:45px; }
+.eyebrow { color:var(--green); font-size:11px; font-weight:800; letter-spacing:2px; }
+.hero h1 { max-width:620px; margin:18px 0; color:var(--dark); font-size:clamp(40px,5vw,64px); line-height:1.06; letter-spacing:-2px; }
+.hero h1 em { color:var(--green); font-style:normal; }
+.hero-copy > p, .contact-layout > div > p { max-width:540px; color:var(--text); line-height:1.8; }
+.hero-actions { display:flex; align-items:center; gap:24px; margin-top:28px; }
+.text-link { color:var(--green); font-weight:700; font-size:14px; }
+.hero-note { margin-top:45px; color:#607567; font-size:13px; }
+.hero-note span { margin-right:8px; }
+/* Ilustración de una planta construida con formas CSS. */
+.hero-art { position:relative; height:360px; max-width:420px; width:100%; justify-self:center; border-radius:48% 48% 20px 20px; background:#d4e6d3; overflow:hidden; }
+.sun { position:absolute; top:45px; right:65px; width:90px; height:90px; border-radius:50%; background:#f2d88c; }
+.plant-stem { position:absolute; left:50%; top:105px; height:175px; width:8px; background:#477b4d; border-radius:10px; transform:rotate(5deg); }
+.leaf { position:absolute; z-index:2; width:115px; height:65px; background:#528b5b; border-radius:100% 0 100% 0; }
+.leaf-one { top:115px; left:95px; transform:rotate(10deg); }
+.leaf-two { top:175px; right:80px; transform:scaleX(-1) rotate(8deg); background:#77a875; }
+.pot { position:absolute; bottom:36px; left:calc(50% - 70px); width:140px; height:90px; background:#bd805c; clip-path:polygon(0 0,100% 0,85% 100%,15% 100%); }
+.art-caption { position:absolute; bottom:12px; left:0; right:0; text-align:center; color:#54725a; font-size:10px; font-weight:800; letter-spacing:3px; }
+/* Espaciado común de las secciones. */
+.section { padding:90px 0; }
+.section-heading { max-width:650px; margin:0 auto 35px; text-align:center; }
+.section-heading h2, .contact-layout h2 { margin:12px 0; color:var(--dark); font-size:clamp(30px,4vw,42px); letter-spacing:-1px; }
+.section-heading p { color:var(--text); line-height:1.7; }
+/* Campos de búsqueda y filtros. */
+.filters { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; margin-bottom:30px; }
+.filters input, .filters select, .contact-form input, .contact-form textarea { width:100%; border:1px solid #dce5dc; border-radius:8px; background:white; padding:14px; color:var(--dark); outline:none; }
+.filters input:focus, .filters select:focus, .contact-form input:focus, .contact-form textarea:focus { border-color:#6a9a70; box-shadow:0 0 0 3px #e5f1e5; }
+/* Cuadrícula adaptable de tarjetas. */
+.activity-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.activity-card { padding:24px; border:1px solid #e6ece4; border-radius:13px; background:white; box-shadow:0 8px 25px #193d2910; transition:transform .2s, box-shadow .2s; }
+.activity-card:hover { transform:translateY(-4px); box-shadow:0 13px 30px #193d2918; }
+.card-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--green); font-size:12px; font-weight:800; }
+.card-meta small { padding:5px 9px; border-radius:20px; background:var(--mint); color:#52705a; font-weight:600; }
+.card-symbol { margin-top:24px; font-size:30px; }
+.activity-card h3 { margin:12px 0 8px; color:var(--dark); }
+.activity-card p, .tip p { color:var(--text); font-size:14px; line-height:1.7; }
+.card-duration { margin-top:20px; color:#738578; font-size:12px; }
+.status { padding:20px; text-align:center; color:var(--green); }
+.error { color:#a43b32; }
+/* Bloque de consejos con tarjetas suaves. */
+.tips-section { background:#f1f5ee; }
+.tips-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.tip { padding:30px; border-radius:12px; background:white; }
+.tip > span { font-size:30px; }
+.tip h3 { color:var(--dark); }
+/* Formulario y bloque de contacto. */
+.contact-section { background:#e8f1e8; }
+.contact-layout { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:70px; }
+.contact-stamp { display:inline-flex; align-items:center; gap:12px; margin-top:24px; padding:17px 22px; border:1px dashed #9ab69b; border-radius:10px; color:var(--green); font-size:28px; }
+.contact-stamp span { font-size:13px; font-weight:700; line-height:1.5; }
+.contact-form { display:grid; gap:10px; padding:30px; border-radius:14px; background:white; box-shadow:0 10px 35px #193d2910; }
+.contact-form label { margin-top:5px; color:var(--dark); font-size:13px; font-weight:700; }
+.contact-form textarea { resize:vertical; }
+.contact-form .button { margin-top:8px; }
+.form-response { margin:5px 0 0; color:var(--green); font-size:13px; }
+/* Pie de página. */
+.footer { padding:35px 0; background:#183b2b; color:#d9e7da; }
+.footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.footer .brand { color:white; }
+.footer .brand > span:last-child { color:#a9d2a9; }
+.footer p, .footer small { color:#c0d3c3; font-size:12px; }
+/* Ajustes para tablets y teléfonos. */
+@media (max-width:800px) {
+  nav { gap:12px; }
+  .hero-layout { grid-template-columns:1fr; gap:30px; }
+  .hero-art { max-width:360px; height:300px; }
+  .activity-grid, .tips-grid { grid-template-columns:repeat(2,1fr); }
+  .contact-layout { grid-template-columns:1fr; gap:35px; }
+}
+@media (max-width:560px) {
+  .container { width:min(100% - 28px,1120px); }
+  .nav-wrap { min-height:68px; flex-wrap:wrap; padding:12px 0; }
+  nav { order:3; width:100%; justify-content:space-between; font-size:12px; }
+  .nav-wrap > .button { margin-left:auto; }
+  .hero-layout { padding-top:55px; }
+  .hero h1 { font-size:43px; }
+  .hero-art { height:260px; }
+  .section { padding:65px 0; }
+  .filters, .activity-grid, .tips-grid { grid-template-columns:1fr; }
+  .contact-form { padding:20px; }
+}

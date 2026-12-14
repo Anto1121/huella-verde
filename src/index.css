@@ -1,0 +1,12 @@
+/* Aplicamos un modelo de caja predecible a todos los elementos. */
+* { box-sizing: border-box; }
+/* Desplazamiento suave al pulsar los enlaces del menú. */
+html { scroll-behavior: smooth; }
+/* Estilos generales de tipografía, color y fondo. */
+body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #20352b; background: #fbfcf8; }
+/* Quitamos el subrayado por defecto y heredamos el color del texto. */
+a { color: inherit; text-decoration: none; }
+/* Los controles usan la misma tipografía que el resto del sitio. */
+button, input, select, textarea { font: inherit; }
+/* Evita que imágenes excedan el ancho de su contenedor. */
+img { max-width: 100%; }
